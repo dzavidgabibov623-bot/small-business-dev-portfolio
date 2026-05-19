@@ -199,7 +199,7 @@ svg {
 .hero {
   min-height: calc(100dvh - 128px);
   display: grid;
-  align-items: end;
+  align-items: center;
   color: var(--paper-clean);
   background:
     linear-gradient(90deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.16)),
@@ -287,7 +287,8 @@ svg {
 .hero-content {
   position: relative;
   z-index: 3;
-  width: min(1180px, 100%);
+  width: min(1040px, 100%);
+  margin-top: 0;
 }
 
 .eyebrow,
@@ -315,10 +316,10 @@ svg {
 }
 
 .hero-title {
-  max-width: 820px;
-  color: var(--red);
-  font-size: 12rem;
-  line-height: 0.84;
+  max-width: 700px;
+  color: var(--paper-clean);
+  font-size: clamp(4.4rem, 8.8vw, 8.8rem);
+  line-height: 0.82;
 }
 
 .hero-title span {
@@ -327,10 +328,26 @@ svg {
 
 .hero-copy {
   display: grid;
-  grid-template-columns: minmax(260px, 520px) auto;
-  gap: 32px;
+  grid-template-columns: minmax(260px, 460px) auto;
+  gap: 24px;
   align-items: end;
-  margin-top: 34px;
+  margin-top: 16px;
+}
+
+.hero-copy > *,
+.value-layout > *,
+.pricing-grid > *,
+.compare-heading > *,
+.services-top > *,
+.portfolio-intro > *,
+.process-heading > *,
+.footer-grid > *,
+.index-row > *,
+.service-row > *,
+.comparison-row > *,
+.work-item > *,
+.work-copy > * {
+  min-width: 0;
 }
 
 .hero-copy p,
@@ -395,7 +412,7 @@ svg {
   position: absolute;
   left: var(--pad);
   right: var(--pad);
-  bottom: 22px;
+  bottom: 18px;
   display: flex;
   justify-content: space-between;
   gap: 20px;
@@ -430,7 +447,7 @@ svg {
 }
 
 .massive-title {
-  font-size: 10.8rem;
+  font-size: clamp(4rem, 10vw, 10.8rem);
   line-height: 0.9;
 }
 
@@ -525,9 +542,10 @@ svg {
 
 .comparison-row {
   display: grid;
-  grid-template-columns: 0.55fr 1.2fr 1.2fr;
+  grid-template-columns: minmax(128px, 0.55fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
   gap: 28px;
   padding: 18px 0;
+  align-items: start;
   border-bottom: 1px solid var(--line-dark);
   color: rgba(255, 255, 255, 0.78);
 }
@@ -661,6 +679,7 @@ svg {
 
 .price-row h3 {
   font-size: 1.32rem;
+  line-height: 1.25;
 }
 
 .price-row p {
@@ -704,7 +723,7 @@ svg {
   max-width: 980px;
   margin-bottom: 24px;
   color: var(--red);
-  font-size: 7.2rem;
+  font-size: clamp(3.2rem, 7.2vw, 7.2rem);
   line-height: 0.92;
 }
 
@@ -821,15 +840,7 @@ svg {
   }
 
   .hero-title {
-    font-size: 9rem;
-  }
-
-  .massive-title {
-    font-size: 7.5rem;
-  }
-
-  .final-title {
-    font-size: 5.4rem;
+    max-width: 720px;
   }
 
   .value-layout,
@@ -894,7 +905,7 @@ svg {
   }
 
   .hero {
-    min-height: 740px;
+    min-height: calc(100dvh - 179px);
     align-items: center;
   }
 
@@ -972,6 +983,16 @@ svg {
     padding: 22px 0;
   }
 
+  .comparison-row span:not(:first-child),
+  .price-row h3,
+  .process-step h3,
+  .work-copy h3,
+  .work-copy p,
+  .index-row p,
+  .service-row p {
+    overflow-wrap: anywhere;
+  }
+
   .comparison-row span:first-child {
     color: var(--red);
   }
@@ -1026,14 +1047,6 @@ svg {
 @media (max-width: 420px) {
   .hero-title {
     font-size: 3.8rem;
-  }
-
-  .massive-title {
-    font-size: 3.3rem;
-  }
-
-  .final-title {
-    font-size: 2.85rem;
   }
 
   .site-nav {
